@@ -1,45 +1,47 @@
 # Kucun Yuntai · Inventory Cloud Desk
 
-> 中文简介：库存云台是一个纯浏览器运行的办公用品库存管理工具——导入现成的 Excel 台账，逐行校验、实时库存、低库存预警、出入库与补货建议都在本地完成，不需要服务器。界面为中文，下文为英文说明。
+English version: [README.en.md](README.en.md)
 
-An office-supplies inventory platform that starts from the spreadsheet you already keep: import the Excel ledger, get row-level validation, live stock levels, low-stock alerts and a clear overview — no server, everything runs in the browser.
+> 库存云台是一个纯浏览器运行的办公用品库存管理工具——导入现成的 Excel 台账，逐行校验、实时库存、低库存预警、出入库与补货建议都在本地完成，不需要服务器。界面为中文。
 
-**Live demo**: https://kucun.lazysudo.cn
+一个从你手头现有的表格出发的办公用品库存平台：导入 Excel 台账，获得逐行校验、实时库存水平、低库存预警和一目了然的总览——不需要服务器，一切都在浏览器里运行。
 
-![Dashboard overview](assets/overview.webp)
+**在线演示**：https://kucun.lazysudo.cn
 
-## The problem
+![库存总览](assets/overview.webp)
 
-Office supplies are usually tracked in a shared spreadsheet that nobody fully trusts: duplicate SKUs, negative stock, items that ran out weeks ago and were never reordered. Kucun Yuntai takes that same ledger as the starting point — import it, let the tool flag what is wrong, and manage stock in one place from receiving to replenishment.
+## 要解决的问题
 
-## Features
+办公用品通常记在一张没人完全信得过的共享表格里：SKU 重复、库存为负、几周前就断货却一直没人补货。库存云台就以这张台账为起点——导入它，让工具标出哪里有问题，再在一个地方把从收货到补货的库存管起来。
 
-- **Excel import with row-level validation** — problematic rows are reported with the exact row and reason instead of failing the whole import
-- **Inventory overview** — totals, categories and stock value at a glance
-- **Low-stock alerts** — items at or below their safety threshold are surfaced for replenishment
-- **In / out workflow** — receiving and issuing are recorded against the ledger, so levels stay consistent
-- **Fully local** — data lives in the browser; the workbook is parsed and written client-side
+## 功能
 
-## Repository contents
+- **Excel 导入＋逐行校验**——有问题的行会报出确切的行号和原因，而不是让整次导入失败
+- **库存总览**——总量、分类和库存金额一目了然
+- **低库存预警**——库存等于或低于安全阈值的物品会被标出，提示补货
+- **出入库流程**——收货和领用都记在台账上，库存水平始终一致
+- **完全本地**——数据保存在浏览器里；工作簿在客户端解析和写出
 
-This repository contains the full source of the live site (plain HTML / CSS / JavaScript, no build step):
+## 仓库内容
 
-- `index.html` — landing page
-- `app.html` — the inventory workbench
-- `css/` — landing and app styles
-- `js/` — app logic plus the client-side Excel reader/writer
-- `assets/` — overview image
+本仓库包含线上站点的全部源码（原生 HTML / CSS / JavaScript，无构建步骤）：
 
-Open `index.html` in a browser, or serve the folder with any static file server.
+- `index.html`——着陆页
+- `app.html`——库存工作台
+- `css/`——着陆页和应用的样式
+- `js/`——应用逻辑，以及客户端 Excel 读取器/写出器
+- `assets/`——总览图
 
-## Tech stack
+在浏览器里打开 `index.html`，或用任意静态文件服务器托管这个文件夹。
 
-Vanilla HTML / CSS / JavaScript · client-side spreadsheet parsing and generation
+## 技术栈
 
-## Disclaimer
+原生 HTML / CSS / JavaScript · 客户端表格解析与生成
 
-Portfolio demo project. The brand and all sample data are fictional.
+## 免责声明
 
-## Tests
+作品集演示项目。品牌和全部示例数据均为虚构。
 
-Run `npm install && npm test` to execute the round-trip tests for the client-side Excel reader/writer (`js/xlsx-reader.js`, `js/xlsx-writer.js`).
+## 测试
+
+运行 `npm install && npm test` 执行客户端 Excel 读取器/写出器（`js/xlsx-reader.js`、`js/xlsx-writer.js`）的往返测试。
