@@ -39,3 +39,7 @@ Vanilla HTML / CSS / JavaScript · client-side spreadsheet parsing and generatio
 ## Disclaimer
 
 Portfolio demo project. The brand and all sample data are fictional.
+
+## Tests
+
+Run `npm install && npm test` to execute the round-trip tests for the client-side Excel reader/writer (`js/xlsx-reader.js`, `js/xlsx-writer.js`).
